@@ -21,6 +21,8 @@ const app = new App({
 })();
 
 // This will match any message that contains 👋
+// Change the app.message ('to your message here!!')
+// then in say(`you can replace this with anything`)
 app.message(':wave:', async ({ message, say }) => {
   // Handle only newly posted messages here
   if (
@@ -31,4 +33,15 @@ app.message(':wave:', async ({ message, say }) => {
   ) {
     await say(`Hello, <@${message.user}>`);
   }
+});
+
+// The echo command simply echoes on command
+// you can rename this! /echo to whatever!
+// command text is your text after /echo.
+// Hopefully update this soon
+app.command('/echo', async ({ command, ack, respond }) => {
+  // Acknowledge command request
+  await ack();
+
+  await respond(`${command.text}`);
 });
