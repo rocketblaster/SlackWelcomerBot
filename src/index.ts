@@ -41,6 +41,17 @@ app.message(':wave:', async ({ message, say }) => {
   }
 });
 
+app.message('AAA', async ({ message, say }) => {
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`:goog:`);
+  }
+});
+
 // The echo command simply echoes on command
 // you can rename this! /echo to whatever!
 // command text is your text after /echo.
@@ -50,4 +61,26 @@ app.command('/echo', async ({ command, ack, respond }) => {
   await ack();
 
   await respond(`You said: ${command.text}`);
+});
+
+app.command('/join-rocketblaster', async ({ command, ack, client, respond }) => {
+  // Acknowledge command request
+  await ack();
+
+  const CHANNEL_ID = process.env.CHANNEL_ID!
+
+  try { await client.conversations.invite ({
+    channel: CHANNEL_ID,
+    users: command.user_id,
+  });
+
+  await respond(`You've been added to <#${CHANNEL_ID}>`);
+} catch (error: any) {
+  if (error.data?.error === 'already_in_channel') {
+    await respond(`You're already in <#${CHANNEL_ID}>`)
+  } 
+  else {
+    await respond(`Failed to join <#${CHANNEL_ID}>`)
+  }
+} 
 });
