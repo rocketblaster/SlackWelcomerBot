@@ -9,9 +9,15 @@ const app = new App({
 });
 
 (async () => {
-    app.event('member_joined_channel', async ({ event, say }) => {
+    app.event('member_joined_channel', async ({ event, say, client }) => {
         if (event.channel === process.env.CHANNEL_ID!) {
-            await say (`Hi <@${event.user}>! Welcome to my channel.`)
+            const message = await say (`Hi <@${event.user}>! Welcome to my channel!!! :yay: :yay:`);
+
+            client.reactions.add({
+            channel: event.channel,
+            name: "yay",
+            timestamp: message.ts as string,
+        });
         }
     });
 
@@ -31,7 +37,7 @@ app.message(':wave:', async ({ message, say }) => {
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
-    await say(`Hello, <@${message.user}>`);
+    await say(`hii what's up <@${message.user}>?`);
   }
 });
 
@@ -43,5 +49,5 @@ app.command('/echo', async ({ command, ack, respond }) => {
   // Acknowledge command request
   await ack();
 
-  await respond(`${command.text}`);
+  await respond(`You said: ${command.text}`);
 });
